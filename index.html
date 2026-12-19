@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#072E31">
+    <meta name="description" content="Muslim wedding invitation for A.R. Afreen Taj &amp; Mohammed Ali — 20 &amp; 21 March 2027 at JVS Palace, Hindupur.">
+    <meta property="og:title" content="A.R. Afreen Taj &amp; Mohammed Ali — Wedding Invitation">
+    <meta property="og:description" content="With the blessings of Allah, A. Rahamathulla &amp; A.R. Mubeen Taj cordially invite you to the wedding on 20 &amp; 21 March 2027 at JVS Palace, Hindupur.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="assets/images/image_krescent.svg">
+
+    <title id="page-title">A.R. Afreen Taj &amp; Mohammed Ali — Wedding Invitation</title>
+
+    <!-- Google Fonts: Cinzel (display), Alex Brush (script), Amiri (Arabic calligraphy), Nunito Sans (clean body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:wght@400;700&family=Cinzel:wght@500;700;900&family=Nunito+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="index.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
+    <script src="assets/qrcode.min.js" defer></script>
+    <script src="config.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <!-- ==================== OPENING REVEAL: PALACE DOORS & WAX SEAL ==================== -->
+    <div class="invite-overlay" id="invite-overlay" role="dialog" aria-modal="true" aria-label="Open wedding invitation">
+        <div class="door-stage" aria-hidden="true">
+            <div class="door-panel door-left">
+                <div class="door-lattice"></div>
+                <div class="door-arch-trim"></div>
+                <div class="door-arch-inner"></div>
+                <div class="door-lower-panel">
+                    <span class="door-stud tl"></span>
+                    <span class="door-stud tr"></span>
+                    <span class="door-stud bl"></span>
+                    <span class="door-stud br"></span>
+                    <img class="door-panel-rosette" src="assets/images/image_islamic_pattern_art.svg" alt="">
+                </div>
+                <img class="door-lantern door-lantern-outer" src="assets/images/image_star_hanging.svg" alt="">
+                <img class="door-lantern door-lantern-inner" src="assets/images/image_star_hanging.svg" alt="">
+                <img class="door-ornament" src="assets/images/image_islamic_pattern_art.svg" alt="">
+                <img class="door-corner-art door-corner-bottom" src="assets/images/image_islamic_pattern_art.svg" alt="">
+                <div class="door-seam-glow"></div>
+            </div>
+            <div class="door-panel door-right">
+                <div class="door-lattice"></div>
+                <div class="door-arch-trim"></div>
+                <div class="door-arch-inner"></div>
+                <div class="door-lower-panel">
+                    <span class="door-stud tl"></span>
+                    <span class="door-stud tr"></span>
+                    <span class="door-stud bl"></span>
+                    <span class="door-stud br"></span>
+                    <img class="door-panel-rosette" src="assets/images/image_islamic_pattern_art.svg" alt="">
+                </div>
+                <img class="door-lantern door-lantern-outer" src="assets/images/image_star_hanging.svg" alt="">
+                <img class="door-lantern door-lantern-inner" src="assets/images/image_star_hanging.svg" alt="">
+                <img class="door-ornament" src="assets/images/image_islamic_pattern_art.svg" alt="">
+                <img class="door-corner-art door-corner-bottom" src="assets/images/image_islamic_pattern_art.svg" alt="">
+                <div class="door-seam-glow"></div>
+            </div>
+        </div>
+
+        <div class="overlay-content" id="overlay-content">
+            <img class="overlay-flourish" src="assets/images/image_divider.svg" alt="" aria-hidden="true">
+            <p class="overlay-bismillah" id="overlay-bismillah" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+            <p class="overlay-greeting" id="overlay-greeting">Assalamu Alaikum</p>
+            <p class="overlay-subtitle" id="overlay-subtitle">With the blessings of Allah, you are warmly invited to the wedding of</p>
+            <p class="overlay-couple">
+                <span class="nowrap" id="overlay-couple-first">A.R. Afreen Taj</span>
+                <span class="overlay-amp">&amp;</span>
+                <span class="nowrap" id="overlay-couple-second">Mohammed Ali</span>
+            </p>
+
+            <button type="button" class="wax-seal-btn" id="wax-seal-btn" aria-label="Tap the seal to open the invitation">
+                <span class="seal-halo" aria-hidden="true"></span>
+                <span class="seal-ring" aria-hidden="true"></span>
+                <img class="seal-monogram-img" src="assets/images/am-monogram-green.png" alt="A &amp; M monogram" draggable="false">
+            </button>
+
+            <p class="overlay-hint" id="overlay-hint">Tap the seal to open</p>
+            <img class="overlay-flourish overlay-flourish-flip" src="assets/images/image_divider.svg" alt="" aria-hidden="true">
+        </div>
+    </div>
+
+    <!-- Subtle top gold reading-progress hairline & ambient floating gold dust -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <canvas class="gold-particles" id="gold-particles" aria-hidden="true"></canvas>
+
+    <!-- Sticky minimal navigation (visible once scrolled past hero or always subtly pinned) -->
+    <nav class="quick-nav" aria-label="Invitation sections">
+        <a href="#home" class="active">Invite</a>
+        <a href="#blessings">Blessings</a>
+        <a href="#events">Events</a>
+        <a href="#venue">Venue</a>
+        <a href="#scratch">Reveal</a>
+    </nav>
+
+    <!-- Floating rotating Islamic geometric corner patterns (fixed subtle backdrop) -->
+    <img class="image_pattern_circle one" src="assets/images/image_islamic_pattern_art.svg" alt="" aria-hidden="true">
+    <img class="image_pattern_circle two" src="assets/images/image_islamic_pattern_art.svg" alt="" aria-hidden="true">
+
+    <!-- ==================== SECTION 1: HERO ARCH CARD ==================== -->
+    <header id="home" class="hero-section">
+        <div class="top_header" aria-hidden="true">
+            <img class="image_star_lamp one" src="assets/images/image_star_hanging.svg" alt="">
+            <img class="image_star_lamp two" src="assets/images/image_star_hanging.svg" alt="">
+            <img class="image_star_lamp three" src="assets/images/image_star_hanging.svg" alt="">
+            <img class="image_star_lamp four" src="assets/images/image_star_hanging.svg" alt="">
+        </div>
+
+        <div class="section_card">
+            <img id="image_artifact" src="assets/images/image_artifact.svg" alt="" aria-hidden="true">
+            <img id="image_mosque" src="assets/images/image_mosque.svg" alt="" aria-hidden="true">
+            <div id="card_contents">
+                <img id="image_krescent" src="assets/images/image_krescent.svg" alt="Crescent emblem">
+                <p class="card-arabic" id="hero-bismillah-ar" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                <p class="card-kicker" id="hero-opening">Insha Allah</p>
+                <p class="card-event" id="hero-event-banner">Wedding Invitation</p>
+                <img class="card-divider" src="assets/images/image_divider.svg" alt="" aria-hidden="true">
+                <p class="card-name" id="hero-groom">Groom Name</p>
+                <p class="card-ampersand" id="hero-with" aria-hidden="true">with</p>
+                <p class="card-name" id="hero-bride">Bride Name</p>
+                <img class="card-divider divider-flip" src="assets/images/image_divider.svg" alt="" aria-hidden="true">
+                <p class="card-date" id="hero-date">14 February 2027</p>
+                <p class="card-venue" id="hero-venue">Grand Emerald Hall<br>Hyderabad</p>
+                <a href="#blessings" class="scroll_button" aria-label="Scroll down to view wedding details">
+                    <svg width="24" height="35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path class="a_down first" d="M12 7.501 19.998 0 24 3.75 12 15 0 3.75 4.002 0 12 7.501z" fill="#E1B664" />
+                        <path class="a_down second" d="M12 17.501 19.998 10 24 13.75 12 25 0 13.75 4.002 10 12 17.501z" fill="#E1B664" />
+                        <path class="a_down third" d="M12 27.501 19.998 20 24 23.75 12 35 0 23.75 4.002 20 12 27.501z" fill="#E1B664" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="section_bottom">
+            <p class="countdown-label" id="countdown-label">Counting Down to the Nikah</p>
+            <div id="timer" role="timer" aria-live="polite">
+                <div class="timer_col days">
+                    <p>00</p>
+                    <p>Days</p>
+                </div>
+                <div class="timer_colons" aria-hidden="true">:</div>
+                <div class="timer_col hours">
+                    <p>00</p>
+                    <p>Hours</p>
+                </div>
+                <div class="timer_colons" aria-hidden="true">:</div>
+                <div class="timer_col minutes">
+                    <p>00</p>
+                    <p>Minutes</p>
+                </div>
+                <div class="timer_colons" aria-hidden="true">:</div>
+                <div class="timer_col seconds">
+                    <p>00</p>
+                    <p>Seconds</p>
+                </div>
+            </div>
+
+            <div class="hero-actions">
+                <a class="btn btn-gold" id="hero-calendar-btn" target="_blank" rel="noopener noreferrer" href="#">
+                    Add Nikah to Calendar
+                </a>
+                <a class="btn btn-outline" href="#events">
+                    View Events
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== SECTION 2: BLESSINGS & FAMILIES ==================== -->
+        <section id="blessings" class="content-section">
+            <div class="section-inner">
+                <div class="glass-card verse-card reveal">
+                    <img class="ornament-divider" src="assets/images/image_divider.svg" alt="" aria-hidden="true">
+                    <p class="arabic-text" id="verse-arabic" dir="rtl" lang="ar"></p>
+                    <p class="verse-translation" id="verse-translation"></p>
+                    <p class="verse-ref" id="verse-ref"></p>
+                    <img class="ornament-divider divider-flip" src="assets/images/image_divider.svg" alt="" aria-hidden="true">
+                </div>
+
+                <div class="section-header reveal">
+                    <p class="eyebrow" id="invited-by-label">Invited By</p>
+                    <h2 id="invited-by-names">A. Rahamathulla &amp; A.R. Mubeen Taj</h2>
+                    <p class="section-subtitle" id="families-intro"></p>
+                </div>
+
+                <div class="families-grid reveal">
+                    <article class="glass-card family-card">
+                        <span class="family-badge" id="groom-badge">Groom</span>
+                        <h3 id="groom-full-name"></h3>
+                        <p class="family-relation" id="groom-relation"></p>
+                        <p class="family-parents" id="groom-parents"></p>
+                        <p class="family-city" id="groom-city"></p>
+                    </article>
+
+                    <div class="families-crest" aria-hidden="true">
+                        <img src="assets/images/image_krescent.svg" alt="">
+                    </div>
+
+                    <article class="glass-card family-card">
+                        <span class="family-badge" id="bride-badge">Bride</span>
+                        <h3 id="bride-full-name"></h3>
+                        <p class="family-relation" id="bride-relation"></p>
+                        <p class="family-parents" id="bride-parents"></p>
+                        <p class="family-city" id="bride-city"></p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 3: EVENTS (NIKAH / WALIMA / OPTIONAL MEHNDI) ==================== -->
+        <section id="events" class="content-section">
+            <div class="section-inner">
+                <div class="section-header reveal">
+                    <p class="eyebrow">Insha Allah</p>
+                    <h2>Wedding Programme</h2>
+                    <p class="section-subtitle">We look forward to celebrating each blessed moment with you and your family.</p>
+                </div>
+
+                <div class="events-grid" id="events-container">
+                    <!-- Populated dynamically from config.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 4: VENUE & DIRECTIONS ==================== -->
+        <section id="venue" class="content-section">
+            <div class="section-inner">
+                <div class="section-header reveal">
+                    <p class="eyebrow">Finding Your Way</p>
+                    <h2>Venues &amp; Directions</h2>
+                    <p class="section-subtitle">Tap any location below to open turn-by-turn navigation in Google Maps.</p>
+                </div>
+
+                <div class="venues-grid" id="venues-container">
+                    <!-- Populated dynamically from config.js -->
+                </div>
+
+                <div class="qr-grid" id="qr-container">
+                    <!-- Populated dynamically with scannable Google Maps QR code(s) -->
+                </div>
+
+                <div class="glass-card arrival-note reveal" id="arrival-note-card">
+                    <p class="note-label">Kindly Note</p>
+                    <p id="arrival-note-text"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 5: SCRATCH TO REVEAL ==================== -->
+        <section id="scratch" class="content-section">
+            <div class="section-inner narrow">
+                <div class="section-header reveal">
+                    <p class="eyebrow" id="scratch-eyebrow">A Little Surprise</p>
+                    <h2 id="scratch-heading">Scratch to Reveal</h2>
+                    <p class="section-subtitle scratch-instruction" id="scratch-instruction">Touch &amp; scratch the heart</p>
+                </div>
+
+                <div class="scratch-wrapper reveal" id="scratch-wrapper">
+                    <!-- Hidden Invitation Card Revealed Underneath -->
+                    <div class="scratch-reveal-card" id="scratch-reveal-card" aria-live="polite">
+                        <div class="scratch-reveal-inner">
+                            <p class="scratch-reveal-title" id="scratch-reveal-heading">You're Invited!</p>
+                            <p class="scratch-reveal-couple" id="scratch-reveal-couple">A.R. Afreen Taj &amp; Mohammed Ali</p>
+                            <p class="scratch-reveal-date" id="scratch-reveal-date">20 &amp; 21 March 2027 • Sunday</p>
+                            <div class="scratch-ornament" aria-hidden="true">
+                                <span></span>
+                                <b>&#9671;</b>
+                                <span></span>
+                            </div>
+                            <p class="scratch-reveal-message" id="scratch-reveal-message"></p>
+                        </div>
+                    </div>
+
+                    <!-- Metallic Gold Foil Canvas Overlay -->
+                    <canvas
+                        id="scratch-canvas"
+                        class="scratch-canvas"
+                        aria-label="Scratch off the gold foil to reveal the wedding invitation"
+                    ></canvas>
+                </div>
+
+                <div class="scratch-controls reveal">
+                    <button type="button" class="btn btn-outline btn-sm" id="scratch-reveal-btn">
+                        Reveal Invitation
+                    </button>
+                    <button type="button" class="btn btn-outline btn-sm" id="scratch-reset-btn" hidden>
+                        Scratch Again
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER: DUA & SHARE ==================== -->
+    <footer class="footer-section">
+        <div class="section-inner narrow reveal">
+            <img class="ornament-divider" src="assets/images/image_divider.svg" alt="" aria-hidden="true">
+            <p class="arabic-text footer-dua" id="footer-dua-ar" dir="rtl" lang="ar"></p>
+            <p class="verse-translation" id="footer-dua-en"></p>
+            <p class="closing-line" id="footer-closing"></p>
+
+            <div class="share-actions">
+                <a class="btn btn-gold" id="whatsapp-share-btn" target="_blank" rel="noopener noreferrer" href="#">
+                    Share on WhatsApp
+                </a>
+                <button type="button" class="btn btn-outline" id="copy-link-btn">
+                    Copy Invitation Link
+                </button>
+                <button type="button" class="btn btn-outline" id="replay-intro-btn">
+                    Replay Opening
+                </button>
+            </div>
+
+            <p class="footer-couple" id="footer-couple"></p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>
